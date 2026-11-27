@@ -1,47 +1,76 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "CMake Configure",
-      "type": "process",
-      "command": "${workspaceFolder}\\.vscode\\cmake_configure.bat",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "panel": "shared"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "CMake Build (Debug)",
-      "type": "process",
-      "command": "${workspaceFolder}\\.vscode\\cmake_build.bat",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "panel": "shared"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "CMake Build (Release)",
-      "type": "process",
-      "command": "${workspaceFolder}\\.vscode\\cmake_build_release.bat",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "panel": "shared"
-      },
-      "problemMatcher": []
-    }
-  ]
+    "version":  "2.0.0",
+    "tasks":  [
+                  {
+                      "label":  "CMake Configure",
+                      "type":  "process",
+                      "command":  "powershell.exe",
+                      "args":  [
+                                   "-NoProfile",
+                                   "-ExecutionPolicy",
+                                   "Bypass",
+                                   "-File",
+                                   "${workspaceFolder}/.vscode/build.ps1",
+                                   "-ConfigureOnly"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  },
+                      "problemMatcher":  [
+
+                                         ],
+                      "presentation":  {
+                                           "panel":  "shared",
+                                           "reveal":  "always"
+                                       }
+                  },
+                  {
+                      "label":  "CMake Build (Debug)",
+                      "type":  "process",
+                      "command":  "powershell.exe",
+                      "args":  [
+                                   "-NoProfile",
+                                   "-ExecutionPolicy",
+                                   "Bypass",
+                                   "-File",
+                                   "${workspaceFolder}/.vscode/build.ps1",
+                                   "-Configuration",
+                                   "Debug"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  },
+                      "problemMatcher":  "$msCompile",
+                      "presentation":  {
+                                           "panel":  "shared",
+                                           "reveal":  "always"
+                                       },
+                      "group":  {
+                                    "kind":  "build",
+                                    "isDefault":  true
+                                }
+                  },
+                  {
+                      "label":  "CMake Build (Release)",
+                      "type":  "process",
+                      "command":  "powershell.exe",
+                      "args":  [
+                                   "-NoProfile",
+                                   "-ExecutionPolicy",
+                                   "Bypass",
+                                   "-File",
+                                   "${workspaceFolder}/.vscode/build.ps1",
+                                   "-Configuration",
+                                   "Release"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  },
+                      "problemMatcher":  "$msCompile",
+                      "presentation":  {
+                                           "panel":  "shared",
+                                           "reveal":  "always"
+                                       }
+                  }
+              ]
 }

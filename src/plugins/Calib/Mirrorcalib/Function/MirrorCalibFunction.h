@@ -18,6 +18,8 @@ public:
     IMirrorScene* getScene() const override;
 
 private:
+    bool CalibrateWithImage(const cv::Mat& image, int gridSize, cv::Mat& outImage) override;
+    bool CalibrateWithImage(const QString& imagePath, int gridSize, cv::Mat& outImage) override;
     void clearResult();
     void clearCalibration();
     bool renderBase(const cv::Mat& raw, cv::Mat& base);

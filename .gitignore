@@ -21,3 +21,4 @@ opencv_world*.dll
 # Local build and test artifacts
 /build/
 scripts/package_plugins.ps1
+src/plugins/template/tools/bscv/lib

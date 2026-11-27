@@ -1,31 +1,24 @@
 {
-  "configurations": [
-    {
-      "name": "Win32",
-      "includePath": [
-        "${workspaceFolder}/**",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include/QtWidgets",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include/QtGui",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include/QtCore",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include/QtNetwork",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include/QtMultimedia",
-        "C:/Qt5.12.4/5.12.4/msvc2017_64/include/QtMultimediaWidgets",
-        "C:/Program Files (x86)/MVS/Development/Includes"
-      ],
-      "defines": [
-        "WIN32",
-        "_DEBUG",
-        "QT_WIDGETS_LIB",
-        "UNICODE",
-        "_UNICODE"
-      ],
-      "windowsSdkVersion": "10.0.26100.0",
-      "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.29.30133/bin/HostX64/x64/cl.exe",
-      "cStandard": "c11",
-      "cppStandard": "c++17",
-      "intelliSenseMode": "windows-msvc-x64"
-    }
-  ],
-  "version": 4
+    "configurations":  [
+                           {
+                               "name":  "MSVC x64",
+                               "configurationProvider":  "ms-vscode.cmake-tools",
+                               "compilerPath":  "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/cl.exe",
+                               "includePath":  [
+                                                   "${workspaceFolder}/**",
+                                                   "C:/Qt/6.11.1/msvc2022_64/include"
+                                               ],
+                               "defines":  [
+                                               "WIN32",
+                                               "_DEBUG",
+                                               "UNICODE",
+                                               "_UNICODE"
+                                           ],
+                               "windowsSdkVersion":  "10.0.26100.0",
+                               "cStandard":  "c11",
+                               "cppStandard":  "c++17",
+                               "intelliSenseMode":  "windows-msvc-x64"
+                           }
+                       ],
+    "version":  4
 }

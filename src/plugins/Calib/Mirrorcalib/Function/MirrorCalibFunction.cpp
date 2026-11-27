@@ -113,15 +113,24 @@ bool MirrorCalibFunction::rectifiedPointsToMm(const std::vector<cv::Point2f>& po
 
 bool MirrorCalibFunction::Calibrate(const cv::Mat& image, int gridSize)
 {
+    cv::Mat outImage;
+    return CalibrateWithImage(image, gridSize, outImage);
+}
+
+bool MirrorCalibFunction::CalibrateWithImage(const cv::Mat& image, int gridSize, cv::Mat& outImage)
+{
+    const cv::Mat source = image;
+    outImage.release();
     clearResult();
     m_scene->setOriPixmap(QPixmap());
     try {
         if (!m_calibration.ready() || !MirrorCalib::isValidGridSize(gridSize)
-            || image.empty() || image.dims != 2 || image.size() != m_calibration.imageSize
-            || image.depth() != CV_8U || (image.channels()!=1 && image.channels()!=3 && image.channels()!=4))
+            || source.empty() || source.dims != 2 || source.size() != m_calibration.imageSize
+            || source.depth() != CV_8U || (source.channels()!=1 && source.channels()!=3 && source.channels()!=4))
             return false;
         cv::Mat base;
-        if (!renderBase(image, base)) return false;
+        if (!renderBase(source, base)) return false;
+        outImage = base;
         QImage display;
         if (!TIGER_BSVISION::cvImage2qImage(display, base)) return false;
         m_scene->setOriPixmap(QPixmap::fromImage(display));
@@ -145,6 +154,13 @@ bool MirrorCalibFunction::Calibrate(const cv::Mat& image, int gridSize)
 
 bool MirrorCalibFunction::Calibrate(const QString& imagePath, int gridSize)
 {
+    cv::Mat outImage;
+    return CalibrateWithImage(imagePath, gridSize, outImage);
+}
+
+bool MirrorCalibFunction::CalibrateWithImage(const QString& imagePath, int gridSize, cv::Mat& outImage)
+{
+    outImage.release();
     clearResult();
     m_scene->setOriPixmap(QPixmap());
     if (!m_calibration.ready() || !MirrorCalib::isValidGridSize(gridSize))
@@ -157,7 +173,7 @@ bool MirrorCalibFunction::Calibrate(const QString& imagePath, int gridSize)
         return false;
     try {
         const cv::Mat encoded(1, static_cast<int>(bytes.size()), CV_8UC1, const_cast<char*>(bytes.constData()));
-        return Calibrate(cv::imdecode(encoded, cv::IMREAD_COLOR), gridSize);
+        return CalibrateWithImage(cv::imdecode(encoded, cv::IMREAD_COLOR), gridSize, outImage);
     } catch (const cv::Exception& error) {
         qWarning() << "Mirror image decode:" << error.what();
         return false;
@@ -190,6 +206,16 @@ QVector<QPointF> MirrorCalibFunction::GetPhysicalPoints() const
 IMirrorScene* MirrorCalibFunction::getScene() const
 {
     return m_scene;
+}
+
+bool CalibWarptivePort::Calibrate(const cv::Mat& image, int gridSize, cv::Mat& outImage)
+{
+    return CalibrateWithImage(image, gridSize, outImage);
+}
+
+bool CalibWarptivePort::Calibrate(const QString& imagePath, int gridSize, cv::Mat& outImage)
+{
+    return CalibrateWithImage(imagePath, gridSize, outImage);
 }
 
 CalibWarptivePort* newCalibWarptivePort()

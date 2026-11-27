@@ -35,6 +35,11 @@ public:
     // 每次调用清除上次结果；只有完整点阵与规格一致且坐标换算成功时返回 true。
     virtual bool Calibrate(const cv::Mat& image, int gridSize) = 0;
     virtual bool Calibrate(const QString& imagePath, int gridSize) = 0;
+
+    // 透视成功时输出点阵检测所用的基础图，即使点阵检测失败。
+    MIRRORCALIBPORT_EXPORT bool Calibrate(const cv::Mat& image, int gridSize, cv::Mat& outImage);
+    MIRRORCALIBPORT_EXPORT bool Calibrate(const QString& imagePath, int gridSize, cv::Mat& outImage);
+
     // 基础透视图像素坐标（不是原图像素）：左上原点，X 向右、Y 向下，逐行从左到右。
     virtual QVector<QPointF> GetPoints() const = 0;
     // 单位 mm，沿用基础透视原点、方向及像素采样约定，不应用新增 ROI，与 GetPoints() 对应。
@@ -43,8 +48,13 @@ public:
     virtual bool SaveResult(const QString& savePath) const = 0;
 
     virtual IMirrorScene* getScene() const = 0;//返回场景指针
+
 protected:
     CalibWarptivePort() = default;
+
+    // 独立的虚函数名和末尾位置保留 MSVC 下已有接口的虚表顺序。
+    virtual bool CalibrateWithImage(const cv::Mat& image, int gridSize, cv::Mat& outImage) = 0;
+    virtual bool CalibrateWithImage(const QString& imagePath, int gridSize, cv::Mat& outImage) = 0;
 };
 
 MIRRORCALIBPORT_EXPORT CalibWarptivePort* newCalibWarptivePort();
